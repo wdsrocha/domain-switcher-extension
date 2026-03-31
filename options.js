@@ -22,12 +22,14 @@ function render() {
 
   domains.forEach((domain, i) => {
     const li = document.createElement("li");
-    li.draggable = true;
     li.dataset.index = i;
 
     const handle = document.createElement("span");
     handle.className = "drag-handle";
     handle.innerHTML = "<svg width='10' height='14' viewBox='0 0 10 14'><circle cx='3' cy='2' r='1.2' fill='currentColor'/><circle cx='7' cy='2' r='1.2' fill='currentColor'/><circle cx='3' cy='7' r='1.2' fill='currentColor'/><circle cx='7' cy='7' r='1.2' fill='currentColor'/><circle cx='3' cy='12' r='1.2' fill='currentColor'/><circle cx='7' cy='12' r='1.2' fill='currentColor'/></svg>";
+
+    handle.addEventListener("mousedown", () => { li.draggable = true; });
+    handle.addEventListener("mouseup", () => { li.draggable = false; });
 
     const label = document.createElement("span");
     label.className = "domain-label";
@@ -47,6 +49,7 @@ function render() {
 
     li.addEventListener("dragend", () => {
       li.classList.remove("dragging");
+      li.draggable = false;
       dragFromIndex = null;
       listEl.querySelectorAll(".drag-over").forEach((el) => el.classList.remove("drag-over"));
     });
