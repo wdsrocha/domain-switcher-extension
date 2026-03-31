@@ -12,6 +12,12 @@ Click the extension icon, select `https://staging.example.com` from the list, an
 
 The full path, query parameters, and hash are preserved.
 
+## Screenshots
+
+| Popup | Settings |
+| --- | --- |
+| ![Popup](screenshots/popup.png) | ![Settings](screenshots/settings.png) |
+
 ## Installation
 
 1. Clone or download this repository.
