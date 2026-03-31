@@ -29,24 +29,11 @@ Click the extension icon to open the popup. All configured domains are listed. T
 
 ### Managing domains
 
-Click the gear icon in the popup to open the settings page. From there you can:
+Click the gear icon in the popup to open the settings page. Add, remove, and reorder your domains.
 
-- **Add** a domain by typing the full origin (protocol + host + port) and clicking **Add**.
-- **Remove** a domain with the **&times;** button.
-- **Reorder** domains with the **&uarr;** and **&darr;** buttons.
+Each domain must include the protocol (e.g. `https://example.com`, `http://localhost:3000`).
 
 Domains are stored in your browser's synced storage, so they persist across sessions and sync across devices when signed in to Chrome.
-
-### Domain format
-
-Domains must include the protocol. Port is optional.
-
-| Input | Valid |
-| --- | --- |
-| `https://example.com` | Yes |
-| `http://localhost:3000` | Yes |
-| `https://staging.app.example.com` | Yes |
-| `example.com` | No (missing protocol) |
 
 ## Permissions
 
