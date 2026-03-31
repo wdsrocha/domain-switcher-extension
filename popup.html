@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <span class="title">Domain Switcher</span>
+    <button id="settings-btn" class="icon-btn" title="Settings">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M6.5 1L6.1 2.8C5.7 2.9 5.3 3.1 5 3.4L3.2 2.8L1.7 5.4L3.1 6.7C3 7 3 7.2 3 7.5C3 7.8 3 8 3.1 8.3L1.7 9.6L3.2 12.2L5 11.6C5.3 11.9 5.7 12.1 6.1 12.2L6.5 14H9.5L9.9 12.2C10.3 12.1 10.7 11.9 11 11.6L12.8 12.2L14.3 9.6L12.9 8.3C13 8 13 7.8 13 7.5C13 7.2 13 7 12.9 6.7L14.3 5.4L12.8 2.8L11 3.4C10.7 3.1 10.3 2.9 9.9 2.8L9.5 1H6.5ZM8 5.5C9.1 5.5 10 6.4 10 7.5C10 8.6 9.1 9.5 8 9.5C6.9 9.5 6 8.6 6 7.5C6 6.4 6.9 5.5 8 5.5Z" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+  <div id="domain-list" class="domain-list"></div>
+  <div id="empty-state" class="empty-state" style="display:none">
+    <p>No domains configured.</p>
+    <p>Click the gear icon to add domains.</p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

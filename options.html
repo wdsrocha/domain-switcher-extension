@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Domain Switcher - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Domain Switcher Settings</h1>
+    <div class="add-form">
+      <input type="text" id="new-domain" placeholder="https://payment.olaisaac.dev" />
+      <button id="add-btn">Add</button>
+    </div>
+    <p class="hint">Include the protocol and port if needed (e.g. http://localhost:3000)</p>
+    <ul id="domain-list" class="domain-list"></ul>
+    <div id="empty-state" class="empty-state" style="display:none">No domains configured yet.</div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
