@@ -76,10 +76,38 @@ h1 {
   padding: 10px 8px;
   border-bottom: 1px solid #f0f0f0;
   gap: 8px;
+  border-radius: 4px;
+  transition: background 0.15s;
 }
 
 .domain-list li:last-child {
   border-bottom: none;
+}
+
+.domain-list li.dragging {
+  opacity: 0.4;
+}
+
+.domain-list li.drag-over {
+  background: #eef1ff;
+  box-shadow: inset 0 -2px 0 #3b5bdb;
+}
+
+.drag-handle {
+  cursor: grab;
+  color: #bbb;
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  flex-shrink: 0;
+}
+
+.drag-handle:hover {
+  color: #666;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
 }
 
 .domain-label {

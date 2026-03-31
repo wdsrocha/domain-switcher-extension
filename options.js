@@ -4,6 +4,7 @@ const listEl = document.getElementById("domain-list");
 const emptyEl = document.getElementById("empty-state");
 
 let domains = [];
+let dragFromIndex = null;
 
 function save() {
   chrome.storage.sync.set({ domains });
@@ -21,24 +22,16 @@ function render() {
 
   domains.forEach((domain, i) => {
     const li = document.createElement("li");
+    li.draggable = true;
+    li.dataset.index = i;
+
+    const handle = document.createElement("span");
+    handle.className = "drag-handle";
+    handle.innerHTML = "<svg width='10' height='14' viewBox='0 0 10 14'><circle cx='3' cy='2' r='1.2' fill='currentColor'/><circle cx='7' cy='2' r='1.2' fill='currentColor'/><circle cx='3' cy='7' r='1.2' fill='currentColor'/><circle cx='7' cy='7' r='1.2' fill='currentColor'/><circle cx='3' cy='12' r='1.2' fill='currentColor'/><circle cx='7' cy='12' r='1.2' fill='currentColor'/></svg>";
 
     const label = document.createElement("span");
     label.className = "domain-label";
     label.textContent = domain;
-
-    const upBtn = document.createElement("button");
-    upBtn.className = "btn-icon";
-    upBtn.textContent = "\u2191";
-    upBtn.title = "Move up";
-    upBtn.disabled = i === 0;
-    upBtn.addEventListener("click", () => move(i, -1));
-
-    const downBtn = document.createElement("button");
-    downBtn.className = "btn-icon";
-    downBtn.textContent = "\u2193";
-    downBtn.title = "Move down";
-    downBtn.disabled = i === domains.length - 1;
-    downBtn.addEventListener("click", () => move(i, 1));
 
     const removeBtn = document.createElement("button");
     removeBtn.className = "btn-icon danger";
@@ -46,7 +39,40 @@ function render() {
     removeBtn.title = "Remove";
     removeBtn.addEventListener("click", () => remove(i));
 
-    li.append(label, upBtn, downBtn, removeBtn);
+    li.addEventListener("dragstart", (e) => {
+      dragFromIndex = i;
+      li.classList.add("dragging");
+      e.dataTransfer.effectAllowed = "move";
+    });
+
+    li.addEventListener("dragend", () => {
+      li.classList.remove("dragging");
+      dragFromIndex = null;
+      listEl.querySelectorAll(".drag-over").forEach((el) => el.classList.remove("drag-over"));
+    });
+
+    li.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      li.classList.add("drag-over");
+    });
+
+    li.addEventListener("dragleave", () => {
+      li.classList.remove("drag-over");
+    });
+
+    li.addEventListener("drop", (e) => {
+      e.preventDefault();
+      li.classList.remove("drag-over");
+      const toIndex = i;
+      if (dragFromIndex === null || dragFromIndex === toIndex) return;
+      const [moved] = domains.splice(dragFromIndex, 1);
+      domains.splice(toIndex, 0, moved);
+      save();
+      render();
+    });
+
+    li.append(handle, label, removeBtn);
     listEl.appendChild(li);
   });
 }
@@ -77,14 +103,6 @@ function addDomain() {
 
 function remove(index) {
   domains.splice(index, 1);
-  save();
-  render();
-}
-
-function move(index, direction) {
-  const target = index + direction;
-  if (target < 0 || target >= domains.length) return;
-  [domains[index], domains[target]] = [domains[target], domains[index]];
   save();
   render();
 }
