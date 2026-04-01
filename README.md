@@ -46,6 +46,7 @@ Domains are stored in your browser's synced storage, so they persist across sess
 | Permission | Reason |
 | --- | --- |
 | `activeTab` | Read the current tab's URL and navigate it to the new domain. |
+| `tabs` | Detect tab changes to enable quick swap mode. |
 | `storage` | Persist the domain list across sessions. |
 
 No data is sent to any external server. Everything runs locally in your browser.
